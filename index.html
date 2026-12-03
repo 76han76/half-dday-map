@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>大学城半日出逃指南 · 洛理工版</title>
+  <style>
+    /* 全局重置 + 米白基调 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #F7F5EF;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: #1e2b26;
+      line-height: 1.5;
+      padding: 0 1.2rem;
+      scroll-behavior: smooth;
+    }
+
+    /* 容器通用 */
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 1.2rem 0 2.5rem;
+    }
+
+    /* 顶部锚点导航 */
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem 1rem;
+      padding: 0.8rem 0 0.4rem;
+      font-weight: 500;
+      color: #2F5D50;
+      border-bottom: 1px dashed #cbd9d3;
+    }
+
+    .top-nav a {
+      text-decoration: none;
+      color: #2F5D50;
+      background: rgba(47, 93, 80, 0.06);
+      padding: 0.4rem 1rem;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      transition: background 0.2s, color 0.2s;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .top-nav a:hover {
+      background: #2F5D50;
+      color: #F7F5EF;
+    }
+
+    /* 首屏区域 */
+    .hero {
+      text-align: center;
+      padding: 1.8rem 0 1.2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 8vw, 3.6rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: #2F5D50;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero .subtitle {
+      font-size: clamp(1rem, 4vw, 1.2rem);
+      color: #3e4e48;
+      max-width: 580px;
+      margin: 0 auto 1.8rem;
+      font-weight: 400;
+      background: linear-gradient(to right, transparent, rgba(224, 122, 63, 0.06), transparent);
+      padding: 0.6rem 1rem;
+      border-radius: 40px;
+    }
+
+    /* 向下滚动按钮 */
+    .scroll-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #2F5D50;
+      color: #F7F5EF;
+      padding: 0.7rem 1.8rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1.05rem;
+      box-shadow: 0 6px 12px rgba(47, 93, 80, 0.18);
+      transition: all 0.2s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .scroll-btn:hover {
+      background: #1e3f34;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 18px rgba(47, 93, 80, 0.25);
+    }
+
+    /* 主题介绍段 */
+    .intro {
+      background: #ffffffd9;
+      backdrop-filter: blur(2px);
+      border-radius: 24px;
+      padding: 1.4rem 1.6rem;
+      margin: 1.4rem 0 2rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      border: 1px solid #e5e0d5;
+      font-size: 1.02rem;
+      color: #24342e;
+      text-align: left;
+      line-height: 1.7;
+    }
+
+    .intro strong {
+      color: #E07A3F;
+      font-weight: 600;
+    }
+
+    /* 三张卡片网格：<768px 单列，≥768px 三列 */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.6rem;
+      margin: 2rem 0 1.8rem;
+    }
+
+    @media (min-width: 768px) {
+      .cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.2rem;
+      }
+    }
+
+    /* 卡片基础样式 */
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04), 0 2px 6px rgba(47, 93, 80, 0.05);
+      padding: 0;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border: 1px solid #ece7dd;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      height: fit-content;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 24px -8px rgba(47, 93, 80, 0.18), 0 4px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    /* 卡片视觉占位 —— 纯CSS渐变 + emoji */
+    .card-visual {
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      background: linear-gradient(145deg, #e8e3d9 0%, #f1ede5 100%);
+      color: #2F5D50;
+      position: relative;
+      border-bottom: 2px solid rgba(224, 122, 63, 0.15);
+    }
+
+    .card:nth-child(1) .card-visual {
+      background: linear-gradient(135deg, #d9e3dc 0%, #eae5db 100%);
+    }
+
+    .card:nth-child(2) .card-visual {
+      background: linear-gradient(135deg, #f0dfd0 0%, #f5ede4 100%);
+    }
+
+    .card:nth-child(3) .card-visual {
+      background: linear-gradient(135deg, #d4e0d6 0%, #e0e8df 100%);
+    }
+
+    .card-visual span {
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.08));
+    }
+
+    /* 卡片正文摘要 */
+    .card-summary {
+      padding: 1rem 1.1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .card-summary h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #1f3b32;
+      line-height: 1.3;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .card-summary .tagline {
+      font-size: 0.9rem;
+      color: #4a5e55;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.2rem 0.6rem;
+      margin: 0.2rem 0 0.3rem;
+    }
+
+    .card-summary .tagline em {
+      font-style: normal;
+      background: #f0eee7;
+      padding: 0.15rem 0.6rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      color: #2F5D50;
+    }
+
+    /* 建议时长标签 */
+    .card-summary .duration-tag {
+      display: inline-block;
+      background: #e8f0ec;
+      color: #2F5D50;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+      margin-top: 0.1rem;
+      align-self: flex-start;
+      letter-spacing: 0.02em;
+    }
+
+    .card-summary .hint {
+      font-size: 0.85rem;
+      color: #b05c2a;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-top: 0.3rem;
+      border-top: 1px dashed #e6dfd3;
+      padding-top: 0.5rem;
+    }
+
+    /* 详情面板（默认隐藏），展开动画 0.2s ease */
+    .card-details {
+      padding: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.2s ease, padding 0.2s ease, opacity 0.2s ease;
+      background: #faf9f5;
+      border-top: 1px solid #f0ece3;
+      opacity: 0;
+    }
+
+    .card-details.open {
+      max-height: 600px;
+      padding: 1rem 1.1rem 1.1rem;
+      opacity: 1;
+      overflow-y: auto;
+    }
+
+    .detail-item {
+      margin-bottom: 0.8rem;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: #1f2e29;
+    }
+
+    .detail-item strong {
+      color: #2F5D50;
+      font-weight: 600;
+      display: inline-block;
+      min-width: 4.8rem;
+    }
+
+    .detail-item .emoji-bullet {
+      margin-right: 0.2rem;
+    }
+
+    /* 官方渠道链接样式 */
+    .official-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+      color: #2F5D50;
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px dashed #2F5D50;
+      font-size: 0.85rem;
+      margin-top: 0.2rem;
+      transition: color 0.2s, border-color 0.2s;
+      cursor: pointer;
+    }
+
+    .official-link:hover {
+      color: #E07A3F;
+      border-bottom-color: #E07A3F;
+    }
+
+    /* ========= 三个独立时间轴区块 ========= */
+    .timeline-section {
+      margin: 2.8rem 0 2rem;
+    }
+
+    .timeline-section .section-title {
+      font-size: 1.35rem;
+      font-weight: 650;
+      color: #2F5D50;
+      margin-bottom: 1.2rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid rgba(47, 93, 80, 0.12);
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      padding-left: 0.6rem;
+      position: relative;
+    }
+
+    /* 左侧竖线 */
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 1.1rem;
+      top: 0.6rem;
+      bottom: 0.6rem;
+      width: 2px;
+      background: #d6cfc2;
+      border-radius: 2px;
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 0.9rem;
+      margin-bottom: 1.4rem;
+      position: relative;
+      align-items: flex-start;
+    }
+
+    .timeline-dot {
+      width: 14px;
+      height: 14px;
+      background: #E07A3F;
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px #F7F5EF, 0 0 0 5px rgba(224, 122, 63, 0.2);
+      flex-shrink: 0;
+      margin-top: 0.25rem;
+      position: relative;
+      z-index: 1;
+      transition: all 0.2s;
+    }
+
+    .timeline-item:hover .timeline-dot {
+      background: #2F5D50;
+      box-shadow: 0 0 0 3px #F7F5EF, 0 0 0 5px rgba(47, 93, 80, 0.25);
+    }
+
+    .timeline-content {
+      background: #ffffffd4;
+      backdrop-filter: blur(2px);
+      border-radius: 14px;
+      padding: 0.7rem 1.1rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+      border: 1px solid #ece7dd;
+      flex: 1;
+      font-size: 0.98rem;
+      transition: all 0.2s;
+    }
+
+    .timeline-time {
+      font-weight: 700;
+      color: #E07A3F;
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.1rem;
+    }
+
+    .timeline-content p {
+      color: #243a32;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+      flex-wrap: wrap;
+    }
+
+    /* 时间轴备注提示 */
+    .timeline-note {
+      font-size: 0.85rem;
+      color: #7a8b82;
+      margin-top: 0.5rem;
+      padding-left: 2.4rem;
+      font-style: italic;
+      line-height: 1.6;
+    }
+
+    /* 出发前核对清单 checkbox 样式 */
+    .checklist-box {
+      background: #ffffffd9;
+      backdrop-filter: blur(2px);
+      border-radius: 20px;
+      padding: 1.2rem 1.5rem;
+      margin: 1.6rem 0 0.5rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+      border: 1px solid #e5e0d5;
+    }
+
+    .checklist-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #2F5D50;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .checklist-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 1.8rem;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1rem;
+      color: #1f3b32;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checklist-item input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 1.3rem;
+      height: 1.3rem;
+      border: 2px solid #cbbfae;
+      border-radius: 6px;
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .checklist-item input[type="checkbox"]:checked {
+      background: #2F5D50;
+      border-color: #2F5D50;
+    }
+
+    .checklist-item input[type="checkbox"]:checked::after {
+      content: '✓';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .checklist-item input[type="checkbox"]:hover {
+      border-color: #E07A3F;
+    }
+
+    /* 页脚 */
+    .footer {
+      margin-top: 3rem;
+      text-align: center;
+      color: #7a8b82;
+      font-size: 0.85rem;
+      border-top: 1px dashed #d9d2c5;
+      padding-top: 1.5rem;
+      line-height: 1.7;
+    }
+
+    /* 手风琴箭头视觉提示 */
+    .card-summary .hint::after {
+      content: '▼';
+      font-size: 0.7rem;
+      margin-left: auto;
+      color: #b08b6b;
+      transition: transform 0.2s;
+    }
+
+    .card.expanded .hint::after {
+      transform: rotate(180deg);
+    }
+
+    .card.expanded {
+      border-color: #cbbfae;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- 顶部锚点导航（三个链接均改为 JS 平滑滚动） -->
+    <nav class="top-nav" aria-label="页面导航">
+      <a href="#where" class="js-scroll-to-section" data-target="#where">📍 去哪坐</a>
+      <a href="#timeline-lib" class="js-scroll-to-section" data-target="#timeline-lib">⏳ 半日安排</a>
+      <a href="#before" class="js-scroll-to-section" data-target="#before">🎒 出发前</a>
+    </nav>
+
+    <!-- 首屏 -->
+    <header class="hero">
+      <h1>大学城半日出逃指南</h1>
+      <div class="subtitle">
+        给洛阳大学生的一张“半日出逃地图”<br>没课的那半天，别只在宿舍躺着
+      </div>
+      <a href="#where" class="scroll-btn" id="scrollToCards">
+        先选地方 ↓
+      </a>
+    </header>
+
+    <!-- 主题介绍段 -->
+    <div class="intro">
+      <strong>写给洛理工开元/王城校区的你</strong>：没课的半日，想刷题、写论文、小组对稿，却不想挤宿舍或图书馆抢座？
+      这里整理了三个步行/骑车可达的安静角落，带好充电宝和水杯，随时出发。
+    </div>
+
+    <!-- 三张推荐卡片网格 -->
+    <section id="where" class="cards-grid" aria-label="推荐去处">
+
+      <!-- 卡片 1：市图阅览区 -->
+      <div class="card" id="card1" data-card="1">
+        <div class="card-visual">
+          <span>📚</span>
+        </div>
+        <div class="card-summary">
+          <h3>市图阅览区</h3>
+          <div class="tagline">
+            <em>洛阳市图书馆新馆</em>
+            <em>洛龙区龙门大道71号</em>
+          </div>
+          <p style="font-size:0.9rem; color:#3c5a4e;">🚲 开元校区骑共享单车约10–15分钟</p>
+          <span class="duration-tag">⏱ 建议停留 2–3 小时</span>
+          <div class="hint">个人刷题·写论文·临窗位</div>
+        </div>
+        <div class="card-details" id="details1">
+          <div class="detail-item">
+            <strong>📍 位置：</strong>洛龙区龙门大道71号，洛理工开元校区骑车约10–15分钟。
+          </div>
+          <div class="detail-item">
+            <strong>✅ 适合：</strong>个人刷题、写课程论文、看纸质工具书；二楼临窗区最抢手，三/四楼借阅区南侧更空。
+          </div>
+          <div class="detail-item">
+            <strong>⚠️ 避坑：</strong>主馆8:30–18:00，一楼东北角文旅文创馆（自助书吧）开到22:00适合夜读；离座超60分钟不保留位置，插座只给手机/笔记本临时充，充电宝别插着走；阅览区禁饮食（矿泉水可以）。
+          </div>
+          <div class="detail-item">
+            <a href="#timeline-lib" class="official-link js-scroll-to-timeline">📋 洛阳市图书馆官方信息 ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 卡片 2：老街咖啡二楼 -->
+      <div class="card" id="card2" data-card="2">
+        <div class="card-visual">
+          <span>☕</span>
+        </div>
+        <div class="card-summary">
+          <h3>老街咖啡二楼</h3>
+          <div class="tagline">
+            <em>丽景门/西大街</em>
+            <em>独立咖啡/喫茶屋</em>
+          </div>
+          <p style="font-size:0.9rem; color:#3c5a4e;">🧋 十几到二十几块低消，二楼更安静</p>
+          <span class="duration-tag">⏱ 建议停留 2–4 小时</span>
+          <div class="hint">小组对稿·戴耳机网课·写策划</div>
+        </div>
+        <div class="card-details" id="details2">
+          <div class="detail-item">
+            <strong>📍 位置：</strong>丽景门/西大街—义勇南街老巷里的喫茶屋/独立咖啡二楼，或涧西广州市场、珠江路老街社区咖啡（如Regu如故、薄脆咖啡）。
+          </div>
+          <div class="detail-item">
+            <strong>✅ 适合：</strong>2–4人小组对稿、网课外放戴耳机、写策划案；十几到二十几块低消能坐一下午，二楼比一楼安静。
+          </div>
+          <div class="detail-item">
+            <strong>⚠️ 避坑：</strong>不是每家二楼都有插座和Wi-Fi，进门先问“二楼靠窗有没有插排”；周末10点后靠窗位没了；别选过道旁，服务员聊天会吵。<br>
+            <span style="display:inline-block; margin-top:0.3rem; background:#fef3e9; padding:0.2rem 0.7rem; border-radius:20px; color:#b05c2a;">🪑 周末 10 点前没人，靠窗插座最抢手</span>
+          </div>
+          <div class="detail-item">
+            <a href="#timeline-cafe" class="official-link js-scroll-to-timeline">☕ 老城咖啡馆推荐清单 ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 卡片 3：滨河公园凉亭 -->
+      <div class="card" id="card3" data-card="3">
+        <div class="card-visual">
+          <span>🌿</span>
+        </div>
+        <div class="card-summary">
+          <h3>滨河公园凉亭</h3>
+          <div class="tagline">
+            <em>洛浦公园/滨河公园</em>
+            <em>近文博体育公园</em>
+          </div>
+          <p style="font-size:0.9rem; color:#3c5a4e;">🌳 晴天下午15:30后，河风清醒</p>
+          <span class="duration-tag">⏱ 建议停留 1–2 小时</span>
+          <div class="hint">背单词·朗读·思维导图</div>
+        </div>
+        <div class="card-details" id="details3">
+          <div class="detail-item">
+            <strong>📍 位置：</strong>洛浦公园/滨河公园沿洛河段（洛龙侧近文博体育公园、涧西侧近美景阁），找带顶凉亭或长桌位。
+          </div>
+          <div class="detail-item">
+            <strong>✅ 适合：</strong>晴天下午15:30后、背单词/朗读/思维导图；河风不闷，比教室清醒。
+          </div>
+          <div class="detail-item">
+            <strong>⚠️ 避坑：</strong>园内基本没便利店，自带水+小零食；石阶湿滑别坐太靠边；冬天天黑早（洛阳17:30后暗），别拖到闭园感；下雨直接切回卡片1。
+          </div>
+          <div class="detail-item">
+            <a href="#timeline-park" class="official-link js-scroll-to-timeline">🌿 洛浦公园开放信息 ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========= 三个独立时间轴 ========= -->
+    <!-- 时间轴 1：市图阅览区 -->
+    <section id="timeline-lib" class="timeline-section">
+      <h2 class="section-title">📚 市图阅览区 · 半日时间轴</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-time">14:00</div>
+            <p>🚲 洛理工开元校区门口集合，骑共享单车出发</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-time">14:15</div>
+            <p>📚 抵达图书馆，刷卡进馆，抢占二楼临窗或者三四楼南侧安静阅览位</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-time">14:30–17:00</div>
+            <p>✍️ 个人刷题、写课程论文，翻阅纸质参考书；15:30 起身短暂走动，补充资料</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-time">17:00</div>
+            <p>🧹 整理文稿笔记，收好随身物品离馆</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-time">17:30</div>
+            <p>🍜 返程回校</p>
+          </div>
+        </div>
+      </div>
+      <p class="timeline-note">💡 主馆 18:00 闭馆，想继续学习可转一楼自助书吧到 22:00；座位不能长时间空放，阅览区禁止饮食。</p>
+    </section>
+
+    <!-- 时间轴 2：老街咖啡二楼 -->
+    <section id="timeline-cafe" class="timeline-section">
+      <h2 class="section-title">☕ 老街咖啡二楼 · 半日时间轴</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-time">14:00</div>
+            <p>🚲 校区集合，骑行前往丽景门老巷</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-time">14:15</div>
+            <p>☕ 抵达，先询问二楼靠窗插座，选安静位置落座</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-time">14:30–17:00</div>
+            <p>✍️ 小组对稿、戴耳机上网课、写策划方案；15:30 巷内短逛透气，边走边讨论思路</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-time">17:00</div>
+            <p>🧹 整理讨论记录，收拾背包离开</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-time">17:30</div>
+            <p>🍜 骑行返校</p>
+          </div>
+        </div>
+      </div>
+      <p class="timeline-note">💡 周末 10 点后靠窗位紧张，建议早到；低消十几到二十几块，二楼比一楼安静。</p>
+    </section>
+
+    <!-- 时间轴 3：滨河公园凉亭 -->
+    <section id="timeline-park" class="timeline-section">
+      <h2 class="section-title">🌿 滨河公园凉亭 · 半日时间轴</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-time">14:00</div>
+            <p>🚲 校区集合，骑行到洛浦滨河公园</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-time">14:15</div>
+            <p>🌳 沿河漫步，找到带顶凉亭或者长桌安顿</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-time">14:30–17:00</div>
+            <p>✍️ 背单词、朗读、梳理思维导图，也可以轻松对稿交流；15:30 沿河散步吹风，清醒头脑</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-time">17:00</div>
+            <p>🧹 收好笔记，离开凉亭</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-time">17:30</div>
+            <p>🍜 返程回校</p>
+          </div>
+        </div>
+      </div>
+      <p class="timeline-note">💡 冬天天黑早（17:30 后暗），别拖到闭园感；下雨直接切回市图方案。</p>
+    </section>
+
+    <!-- 出发前核对小清单 -->
+    <div id="before" class="checklist-box">
+      <div class="checklist-title">🎒 出发前核对</div>
+      <div class="checklist-items">
+        <label class="checklist-item">
+          <input type="checkbox" checked> 校园卡
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox" checked> 充电宝
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox" checked> 水杯
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox" checked> 耳机
+        </label>
+      </div>
+      <p style="font-size:0.8rem; color:#7a8b82; margin-top:0.8rem;">↺ 点一下取消勾选，出发前逐项确认</p>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+      <p>本页为竞赛模拟场景，地点信息按本校周边改写即可</p>
+      <p style="margin-top: 0.3rem; font-size: 0.8rem;">📌 半日出逃 · 安静充电 · 洛理工特供</p>
+    </footer>
+
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    (function() {
+      // 1. 卡片展开/收起
+      const cards = document.querySelectorAll('.card');
+      cards.forEach((card) => {
+        const details = card.querySelector('.card-details');
+        card.addEventListener('click', function(e) {
+          // 如果点击的是官方链接，不触发展开/收起，由链接自身处理跳转
+          if (e.target.closest('.official-link')) {
+            return;
+          }
+          const isOpen = details.classList.contains('open');
+          if (isOpen) {
+            details.classList.remove('open');
+            card.classList.remove('expanded');
+          } else {
+            details.classList.add('open');
+            card.classList.add('expanded');
+          }
+        });
+      });
+
+      // 2. 首屏按钮「先选地方 ↓」平滑滚动到卡片区
+      const scrollBtn = document.getElementById('scrollToCards');
+      const target = document.getElementById('where');
+      if (scrollBtn && target) {
+        scrollBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        });
+      }
+
+      // 3. 卡片内官方链接平滑滚动到对应时间轴
+      const timelineLinks = document.querySelectorAll('.js-scroll-to-timeline');
+      timelineLinks.forEach((link) => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          const href = link.getAttribute('href');
+          const timelineTarget = document.querySelector(href);
+          if (timelineTarget) {
+            timelineTarget.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        });
+      });
+
+      // 4. 顶部导航三个链接平滑滚动
+      const navLinks = document.querySelectorAll('.js-scroll-to-section');
+      navLinks.forEach((link) => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          const selector = link.getAttribute('data-target');
+          const targetEl = document.querySelector(selector);
+          if (targetEl) {
+            targetEl.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
